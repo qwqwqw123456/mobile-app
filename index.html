@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title> - 移动应用界面</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .mobile-container {
+            width: 375px;
+            height: 812px;
+            background-color: white;
+            margin: 50px auto;
+            border-radius: 40px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content {
+            padding: 40px 20px;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+
+        .content::-webkit-scrollbar-thumb {
+            background: #c1c1c1;
+            border-radius: 3px;
+        }
+
+        .content::-webkit-scrollbar-thumb:hover {
+            background: #a1a1a1;
+        }
+
+        .content h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* Logo样式 */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            justify-content: flex-start;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            position: relative;
+            margin-right: 8px;
+        }
+
+        .logo-top {
+            width: 100%;
+            height: 20px;
+            background-color: #1a56db;
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+            position: relative;
+        }
+
+        .logo-top::after {
+            content: '';
+            position: absolute;
+            top: 70%;
+            left: 20%;
+            width: 60%;
+            height: 1px;
+            background-color: white;
+        }
+
+        .logo-bottom {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2px;
+        }
+
+        .logo-door {
+            width: 45%;
+            height: 16px;
+            border: 1.5px solid #1a56db;
+            position: relative;
+        }
+
+        .logo-door::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            height: 3px;
+            background-color: #1a56db;
+        }
+
+        .logo-text {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a56db;
+            letter-spacing: 1px;
+        }
+
+        .content p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .content a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #ff4757;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .content a:hover {
+            background-color: #ff3742;
+        }
+
+        /* 霸总文字样式 */
+        .bazong-text {
+            font-family: 'STKaiti', 'KaiTi', '楷体', 'Ma Shan Zheng', cursive, sans-serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.4;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 数字时钟样式 */
+        .digital-clock {
+            margin-top: 30px;
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 颜色滑块样式 */
+        .color-slider-container {
+            margin-bottom: 40px;
+        }
+
+        .slider-row {
+            margin-bottom: 30px;
+        }
+
+        .profile-section {
+            margin-top: 30px;
+            padding-top: 0;
+        }
+
+        .profile-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .color-slider {
+            position: relative;
+            height: 60px;
+            border-radius: 30px;
+            background: linear-gradient(to right, #ffcccc, #ffebcc, #ffffcc, #ccebff, #e6ccff);
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .color-slider:hover {
+            opacity: 0.9;
+        }
+
+        .color-slider.secondary {
+            background: linear-gradient(to right, #ff9a9e, #fecfef, #fecfef, #a8edea, #fed6e3);
+            opacity: 0.6;
+        }
+
+        .color-slider.secondary:hover {
+            opacity: 0.8;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background-color: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        .slider-handle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 12px;
+            height: 12px;
+            background-color: #333;
+            border-radius: 50%;
+        }
+
+        .slider-info {
+            margin-bottom: 20px;
+        }
+
+        .slider-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .slider-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* 底部导航栏 */
+        .bottom-nav {
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            right: 0;
+            height: 88px;
+            background-color: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            color: #666;
+            text-decoration: none;
+            transition: transform 0.1s ease;
+        }
+
+        .nav-item:active {
+            transform: scale(0.95);
+        }
+
+        .nav-item:active .nav-icon {
+            transform: scale(0.9);
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 5px;
+            background-color: #ccc;
+            border-radius: 4px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item.active {
+            color: #333;
+        }
+
+        .nav-item.active .nav-icon {
+            background-color: #333;
+        }
+
+        /* 首页图标 */
+        .nav-item[data-page="homePage"] .nav-icon {
+            background-color: transparent;
+            border: 1.5px solid #ff4757;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .nav-item[data-page="homePage"] .nav-icon::after {
+            content: '♥';
+            position: absolute;
+            color: #ff4757;
+            font-size: 12px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* 发现图标 */
+        .nav-item[data-page="discoverPage"] .nav-icon {
+            background-color: transparent;
+            border: 1.5px solid #ff4757;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .nav-item[data-page="discoverPage"] .nav-icon::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border: 1.5px solid #ff4757;
+            border-radius: 50%;
+        }
+
+        .nav-item[data-page="discoverPage"] .nav-icon::before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 1.5px;
+            background-color: #ff4757;
+            transform: rotate(-45deg);
+            left: 3px;
+            bottom: 3px;
+        }
+
+        /* 我的图标 */
+        .nav-item[data-page="profilePage"] .nav-icon {
+            background-color: transparent;
+            border: 1.5px solid #ff4757;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .nav-item[data-page="profilePage"] .nav-icon::after {
+            content: '👤';
+            position: absolute;
+            font-size: 10px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* 设置列表样式 */
+        .settings-list {
+            margin-top: 20px;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .setting-label {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .setting-control {
+            display: flex;
+            align-items: center;
+        }
+
+        /* 开关样式 */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-switch label {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .toggle-switch label:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        .toggle-switch input:checked+label {
+            background-color: #4dabf7;
+        }
+
+        .toggle-switch input:checked+label:before {
+            transform: translateX(26px);
+        }
+
+        /* 按钮样式 */
+        .setting-button {
+            padding: 8px 16px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .setting-button:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .setting-button:active {
+            transform: translateY(0);
+        }
+
+        /* 底部导航栏发现按钮的悬浮功能 */
+        .discover-nav-item {
+            position: relative;
+        }
+
+        .float-buttons {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 100;
+            background-color: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .float-btn {
+            width: 80px;
+            height: 36px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        .float-btn:hover {
+            background-color: #e9ecef;
+        }
+
+        .float-buttons.show {
+            display: flex;
+        }
+
+        /* 音乐播放器样式 */
+        .player-container {
+            margin-top: 30px;
+            background-color: #f8f9fa;
+            border-radius: 16px;
+            padding: 30px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+
+
+        .song-info {
+            margin-bottom: 30px;
+        }
+
+        .song-info h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .song-info p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .control-btn {
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-btn:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        .play-btn {
+            width: 64px;
+            height: 64px;
+            background-color: #ff4757;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(255, 71, 87, 0.3);
+        }
+
+        .play-btn:hover {
+            background-color: #ff3742;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(255, 71, 87, 0.4);
+        }
+
+        /* 音量控制样式 */
+        .volume-control {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 10px;
+        }
+
+        .volume-control label {
+            font-size: 14px;
+            color: #666;
+            width: 40px;
+        }
+
+        .volume-control input[type="range"] {
+            flex: 1;
+            height: 6px;
+            border-radius: 3px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .volume-control input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ff4757;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .volume-control input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ff4757;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .volume-control span {
+            font-size: 14px;
+            color: #666;
+            width: 50px;
+            text-align: right;
+        }
+
+
+
+        @media (max-width: 400px) {
+            .mobile-container {
+                width: 100%;
+                height: 100vh;
+                margin: 0;
+                border-radius: 0;
+            }
+
+            .bottom-nav {
+                height: 70px;
+                padding-bottom: 15px;
+            }
+
+            .nav-item {
+                font-size: 11px;
+            }
+
+            .nav-icon {
+                width: 20px;
+                height: 20px;
+            }
+
+            .content {
+                max-height: calc(100vh - 120px);
+            }
+
+            .drop-area {
+                padding: 30px 15px;
+            }
+
+            .drop-icon {
+                font-size: 36px;
+            }
+
+            .color-picker {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .color-picker input[type="color"] {
+                width: 100%;
+            }
+        }
+
+        /* 图片比较组件样式 */
+        .image-compare-container {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .image-compare-container h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* 滑动对比容器：基础布局，溢出隐藏 */
+        .seo-sli-two-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 图片包裹层：绝对定位覆盖整个容器 */
+        .seo-sli-two-image-wrapper {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        /* 第一个图片层：相对定位（作为基准层） */
+        .seo-sli-two-image-wrapper:first-child {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 第二个图片层：绝对定位（作为对比层） */
+        .seo-sli-two-image-wrapper:nth-child(2) {
+            position: absolute;
+            z-index: 0;
+        }
+
+
+
+        /* 对比图片样式：铺满容器，保持比例 */
+        .seo-sli-two-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* 滑动分割线：垂直滑块，带渐变发光效果，鼠标可左右拖动 */
+        .seo-sli-two-slider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(240, 248, 255, 0.8));
+            box-shadow:
+                0 0 20px rgba(0, 191, 255, 0.6),
+                0 0 40px rgba(32, 178, 170, 0.5),
+                0 0 60px rgba(0, 206, 209, 0.4),
+                0 0 80px rgba(64, 224, 208, 0.3),
+                0 0 100px rgba(72, 209, 204, 0.2),
+                0 0 120px rgba(32, 178, 170, 0.15);
+            cursor: ew-resize;
+            /* 鼠标样式：左右拖动 */
+            z-index: 2;
+        }
+
+        /* 初始图片裁剪：默认展示整张第一张图（JS会动态修改此属性实现滑动） */
+        .seo-sli-two-image1 {
+            clip-path: inset(0 0 0 0);
+            /* transition: clip-path 0.3s ease; 注释的过渡动画，开启后滑动更丝滑 */
+        }
+
+        /* 禁止文本选中：防止拖动时选中图片/文字 */
+        .seo-sli-two-no-select {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        /* 滑块点击区域：覆盖整个容器，用于监听鼠标拖动事件 */
+        .seo-sli-two-slider-div {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+
+        /* 滑块图标：圆形手柄，带渐变背景，居中显示在分割线上 */
+        .seo-sli-two-slider-icon {
+            width: 24px;
+            height: 24px;
+            position: absolute;
+            top: 50%;
+            left: -12px;
+            /* 向左偏移一半宽度，居中在分割线 */
+            border-radius: 50%;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+            background: linear-gradient(135deg,
+                    rgba(0, 191, 255, 0.95),
+                    rgba(32, 178, 170, 0.95),
+                    rgba(64, 224, 208, 0.95));
+            box-shadow:
+                0 4px 15px rgba(0, 191, 255, 0.4),
+                0 2px 8px rgba(32, 178, 170, 0.3),
+                inset 0 1px 2px rgba(255, 255, 255, 0.3);
+            transition: box-shadow 0.3s ease;
+        }
+
+        /* 滑块图标内的SVG颜色：白色 */
+        .seo-sli-two-slider-icon svg g {
+            fill: #fff;
+        }
+
+        .compare-hint {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* 状态信息区域样式 */
+        .status-section {
+            margin-top: 30px;
+            margin-bottom: 40px;
+        }
+
+        .status-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .status-items {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .status-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .status-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mobile-container">
+        <!-- 页面内容 -->
+        <div class="page" id="homePage" style="display: block;">
+            <div class="content">
+                <div class="logo-container">
+                    <div class="logo">
+                        <div class="logo-top"></div>
+                        <div class="logo-bottom">
+                            <div class="logo-door"></div>
+                            <div class="logo-door"></div>
+                        </div>
+                    </div>
+                    <div class="logo-text">品牌名称</div>
+                </div>
+                <div class="digital-clock" id="digitalClock">00:00:00</div>
+                <p class="bazong-text">欢迎光临，很高兴为您服务</p>
+
+                <!-- 图片背景比较组件 -->
+                <div class="image-compare-container">
+                    <h3>Welcome to you, it's a pleasure to meet you.</h3>
+                    <div class="seo-sli-two-container seo-sli-two-no-select">
+                        <div class="seo-sli-two-image-wrapper">
+                            <img class="seo-sli-two-image1" src="images/background1.jpg" alt="">
+                        </div>
+                        <div class="seo-sli-two-image-wrapper">
+                            <img src="images/background2.jpg" alt="">
+                        </div>
+                        <div class="seo-sli-two-slider" style="left: 50%;">
+                            <div class="seo-sli-two-slider-icon"></div>
+                        </div>
+                        <div class="seo-sli-two-slider-div"></div>
+                    </div>
+                    <p class="compare-hint">你结婚那天其实我来了</p>
+                </div>
+
+                <!-- 状态信息区域 -->
+                <div class="status-section">
+                    <h3>系统状态</h3>
+                    <div class="status-items">
+                        <div class="status-item">
+                            <span class="status-label">内存使用</span>
+                            <span class="status-value">65%</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">存储空间</span>
+                            <span class="status-value">72GB/128GB</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">电池状态</span>
+                            <span class="status-value">85%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="discoverPage" style="display: none;">
+            <div class="content">
+                <h2>发现</h2>
+                <p>发现页面内容</p>
+            </div>
+        </div>
+
+        <div class="page" id="profilePage" style="display: none;">
+            <div class="content">
+                <h2>我的</h2>
+                <div class="profile-section">
+                    <h3>设置</h3>
+                    <div class="color-slider-container">
+                        <div class="slider-row">
+                            <div class="color-slider temperature-slider">
+                                <div class="slider-handle" style="left: 30%;"></div>
+                            </div>
+
+                            <div class="slider-info">
+                                <div class="slider-value">彩虹色</div>
+                                <div class="slider-description">
+                                    颜色调节 / 彩虹模式<br>
+                                    显示所有颜色，创造多彩视觉效果
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="slider-row">
+                            <div class="color-slider secondary brightness-slider">
+                                <div class="slider-handle" style="left: 50%;"></div>
+                            </div>
+
+                            <div class="slider-info">
+                                <div class="slider-value">50%</div>
+                                <div class="slider-description">
+                                    亮度调节 / 舒适模式<br>
+                                    适合不同光线环境，保护眼睛
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h3>其他设置</h3>
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <div class="setting-label">主题切换</div>
+                            <div class="setting-control">
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="themeToggle" checked>
+                                    <label for="themeToggle"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">通知设置</div>
+                            <div class="setting-control">
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="notificationToggle" checked>
+                                    <label for="notificationToggle"></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">清除缓存</div>
+                            <div class="setting-control">
+                                <button class="setting-button" id="clearCacheBtn">清除</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">关于我们</div>
+                            <div class="setting-control">
+                                <button class="setting-button" id="aboutBtn">查看</button>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-label">帮助与反馈</div>
+                            <div class="setting-control">
+                                <button class="setting-button" id="helpBtn">查看</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="bottom-nav">
+            <div class="nav-item" data-page="homePage">
+                <div class="nav-icon"></div>
+                <div>首页</div>
+            </div>
+            <div class="nav-item active discover-nav-item" data-page="discoverPage">
+                <div class="nav-icon"></div>
+                <div>发现</div>
+                <div class="float-buttons" id="floatButtons">
+                    <button class="float-btn">音乐</button>
+                    <button class="float-btn">功能3</button>
+                </div>
+            </div>
+            <div class="nav-item" data-page="profilePage">
+                <div class="nav-icon"></div>
+                <div>我的</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentTemperature = 30;
+        let currentBrightness = 50;
+
+        // 滑块拖拽功能
+        function initSlider(sliderElement, controlPageColor = false) {
+            const handle = sliderElement.querySelector('.slider-handle');
+            const valueDisplay = sliderElement.nextElementSibling.querySelector('.slider-value');
+            const isTemperatureSlider = sliderElement.classList.contains('temperature-slider');
+
+            let isDragging = false;
+
+            handle.addEventListener('mousedown', startDrag);
+            handle.addEventListener('touchstart', startDrag, { passive: false });
+
+            function startDrag(e) {
+                isDragging = true;
+                e.preventDefault();
+                document.addEventListener('mousemove', drag);
+                document.addEventListener('touchmove', drag, { passive: false });
+                document.addEventListener('mouseup', stopDrag);
+                document.addEventListener('touchend', stopDrag);
+            }
+
+            function drag(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+
+                const sliderRect = sliderElement.getBoundingClientRect();
+                const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+                const position = Math.max(0, Math.min(100, (clientX - sliderRect.left) / sliderRect.width * 100));
+
+                handle.style.left = `${position}%`;
+                updateSliderValue(position);
+            }
+
+            function stopDrag() {
+                isDragging = false;
+                document.removeEventListener('mousemove', drag);
+                document.removeEventListener('touchmove', drag);
+                document.removeEventListener('mouseup', stopDrag);
+                document.removeEventListener('touchend', stopDrag);
+            }
+
+            function updateSliderValue(position) {
+                if (isTemperatureSlider) {
+                    const colorName = getColorName(position);
+                    valueDisplay.textContent = colorName;
+                    currentTemperature = position;
+                } else {
+                    const brightnessValue = Math.round(position);
+                    valueDisplay.textContent = `${brightnessValue}%`;
+                    currentBrightness = position;
+                }
+
+                if (controlPageColor) {
+                    updatePageAppearance(currentTemperature, currentBrightness);
+                }
+            }
+
+            function getColorName(position) {
+                if (position < 20) return "浅红";
+                if (position < 40) return "浅橙";
+                if (position < 60) return "浅黄";
+                if (position < 80) return "浅蓝";
+                return "浅紫";
+            }
+        }
+
+        // 更新页面外观
+        function updatePageAppearance(temperature, brightness) {
+            const mobileContainer = document.querySelector('.mobile-container');
+            const bottomNav = document.querySelector('.bottom-nav');
+            const navItems = document.querySelectorAll('.nav-item');
+            const digitalClock = document.querySelector('.digital-clock');
+
+            // 计算颜色
+            let r, g, b;
+            if (temperature < 20) {
+                r = 255;
+                g = 204 + (temperature / 20) * 51;
+                b = 204 + (temperature / 20) * 51;
+            } else if (temperature < 40) {
+                const ratio = (temperature - 20) / 20;
+                r = 255;
+                g = 235 + ratio * 20;
+                b = 204 + ratio * 51;
+            } else if (temperature < 60) {
+                const ratio = (temperature - 40) / 20;
+                r = 255;
+                g = 255;
+                b = 204 + ratio * 51;
+            } else if (temperature < 80) {
+                const ratio = (temperature - 60) / 20;
+                r = 204 + ratio * 51;
+                g = 235 + ratio * 20;
+                b = 255;
+            } else {
+                const ratio = (temperature - 80) / 20;
+                r = 230 + ratio * 25;
+                g = 204 + ratio * 51;
+                b = 255;
+            }
+
+            // 调整亮度
+            const brightnessRatio = brightness / 100;
+            r = Math.round(r * brightnessRatio);
+            g = Math.round(g * brightnessRatio);
+            b = Math.round(b * brightnessRatio);
+
+            // 设置颜色
+            const color = `rgb(${r}, ${g}, ${b})`;
+            mobileContainer.style.backgroundColor = color;
+            bottomNav.style.backgroundColor = color;
+
+            // 调整文字颜色
+            const totalBrightness = r + g + b;
+            const textColor = totalBrightness < 300 ? 'white' : '#333';
+            navItems.forEach(item => {
+                item.style.color = textColor;
+            });
+
+            // 调整时钟颜色
+            if (digitalClock) {
+                // 时钟背景色：使用当前颜色，稍微调整透明度
+                digitalClock.style.backgroundColor = `rgba(${r}, ${g}, ${b}, 0.9)`;
+                // 时钟文字颜色：根据亮度自动调整
+                digitalClock.style.color = textColor;
+            }
+        }
+
+        // 页面切换功能
+        const navItems = document.querySelectorAll('.nav-item');
+        const pages = document.querySelectorAll('.page');
+
+        navItems.forEach(item => {
+            // 为非发现按钮添加页面切换功能
+            if (!item.classList.contains('discover-nav-item')) {
+                item.addEventListener('click', function () {
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const targetPage = this.getAttribute('data-page');
+                    pages.forEach(page => {
+                        page.style.display = 'none';
+                    });
+                    document.getElementById(targetPage).style.display = 'block';
+
+                    if (targetPage === 'profilePage') {
+                        initProfilePageSliders();
+                    } else if (targetPage === 'discoverPage') {
+                        // 切换到发现页面时重新初始化悬浮按钮
+                        setTimeout(initFloatButtons, 100);
+                    }
+                });
+            }
+        });
+
+        // 为发现按钮添加特殊处理，确保页面切换功能
+        const discoverNavItem = document.querySelector('.discover-nav-item');
+        if (discoverNavItem) {
+            // 为发现按钮的图标和文字添加点击事件，用于页面切换
+            const navIcon = discoverNavItem.querySelector('.nav-icon');
+            const navText = discoverNavItem.querySelector('div:not(.float-buttons)');
+
+            function switchToDiscoverPage() {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                discoverNavItem.classList.add('active');
+
+                pages.forEach(page => {
+                    page.style.display = 'none';
+                });
+                document.getElementById('discoverPage').style.display = 'block';
+
+                // 切换到发现页面后重新初始化悬浮按钮
+                setTimeout(initFloatButtons, 100);
+            }
+
+            // 设置元素的z-index
+            function setZIndex(element, index) {
+                element.style.position = 'relative';
+                element.style.zIndex = index.toString();
+            }
+
+            if (navIcon) {
+                navIcon.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    switchToDiscoverPage();
+                });
+                setZIndex(navIcon, 2);
+            }
+
+            if (navText && navText.textContent.trim() === '发现') {
+                navText.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    switchToDiscoverPage();
+                });
+                setZIndex(navText, 2);
+            }
+        }
+
+        // 初始化设置页面滑块
+        function initProfilePageSliders() {
+            const sliders = document.querySelectorAll('.color-slider');
+            sliders.forEach(slider => initSlider(slider, true));
+        }
+
+        // 初始化设置项事件
+        function initSettingsEvents() {
+            // 主题切换
+            document.getElementById('themeToggle').addEventListener('change', function () {
+                alert(this.checked ? '已切换到亮色主题' : '已切换到暗色主题');
+            });
+
+            // 通知设置
+            document.getElementById('notificationToggle').addEventListener('change', function () {
+                alert(this.checked ? '通知已开启' : '通知已关闭');
+            });
+
+            // 清除缓存
+            document.getElementById('clearCacheBtn').addEventListener('click', function () {
+                if (confirm('确定要清除所有记录吗？')) {
+                    alert('记录已清除');
+                }
+            });
+
+            // 关于我们
+            document.getElementById('aboutBtn').addEventListener('click', function () {
+                alert('关于我们\n版本 1.0.0\n© 2026 色温调节应用');
+            });
+
+            // 帮助与反馈
+            document.getElementById('helpBtn').addEventListener('click', function () {
+                alert('帮助与反馈\n如有问题，请联系我们');
+            });
+        }
+
+        // 数字时钟功能
+        function updateClock() {
+            const now = new Date();
+            const timeString = [
+                String(now.getHours()).padStart(2, '0'),
+                String(now.getMinutes()).padStart(2, '0'),
+                String(now.getSeconds()).padStart(2, '0')
+            ].join(':');
+
+            const clockElement = document.getElementById('digitalClock');
+            if (clockElement) {
+                clockElement.textContent = timeString;
+            }
+        }
+
+        // 音乐播放器功能 - 模块化封装
+        const MusicPlayer = {
+            audioElement: null,
+            isPlaying: false,
+            currentSongIndex: 0,
+            isRandom: true,
+
+            // 歌曲列表
+            songs: [
+                {
+                    title: '大欢 - 这个年代',
+                    url: './music/song1.mp3'
+                },
+                {
+                    title: '妞妞 - 像羽毛一样轻',
+                    url: './music/song2.mp3'
+                },
+                {
+                    title: '张瑶 - 七天',
+                    url: './music/song3.mp3'
+                },
+                {
+                    title: '李巍V仔 - 守护着我的光',
+                    url: './music/song4.mp3'
+                },
+                {
+                    title: '林栖 - 最真的梦',
+                    url: './music/song5.mp3'
+                },
+                {
+                    title: '石咏莉 - 极乐',
+                    url: './music/song6.mp3'
+                },
+                {
+                    title: '金多 - 失去比拥有更安心',
+                    url: './music/song7.mp3'
+                },
+                {
+                    title: '钟镇涛 - 苦了自己',
+                    url: './music/song8.mp3'
+                }
+            ],
+
+            // 初始化音频
+            init: function () {
+                if (!this.audioElement) {
+                    this.audioElement = document.createElement('audio');
+                    this.audioElement.volume = 0.3;
+                    this.audioElement.addEventListener('ended', () => {
+                        this.playNext();
+                    });
+                }
+            },
+
+            // 随机播放函数
+            getRandomSongIndex: function () {
+                let randomIndex;
+                do {
+                    randomIndex = Math.floor(Math.random() * this.songs.length);
+                } while (randomIndex === this.currentSongIndex && this.songs.length > 1);
+                return randomIndex;
+            },
+
+            // 加载歌曲
+            loadSong: function (index) {
+                this.currentSongIndex = index;
+                if (this.currentSongIndex < 0) this.currentSongIndex = this.songs.length - 1;
+                if (this.currentSongIndex >= this.songs.length) this.currentSongIndex = 0;
+
+                const song = this.songs[this.currentSongIndex];
+                this.audioElement.src = song.url;
+
+                // 如果当前正在播放，则加载后继续播放
+                if (this.isPlaying) {
+                    this.audioElement.play().catch(error => {
+                        console.error('音乐播放失败:', error);
+                        this.updateUI('error');
+                    });
+                }
+
+                this.updateUI();
+            },
+
+            // 播放/暂停歌曲
+            playPause: function () {
+                if (this.isPlaying) {
+                    this.audioElement.pause();
+                } else {
+                    this.audioElement.play().catch(error => {
+                        console.error('音乐播放失败:', error);
+                        this.updateUI('error');
+                    });
+                }
+                this.isPlaying = !this.isPlaying;
+                this.updateUI();
+            },
+
+            // 播放上一首
+            playPrevious: function () {
+                this.loadSong(this.currentSongIndex - 1);
+                if (this.isPlaying) {
+                    this.audioElement.play();
+                }
+            },
+
+            // 播放下一首
+            playNext: function () {
+                if (this.isRandom) {
+                    this.loadSong(this.getRandomSongIndex());
+                } else {
+                    this.loadSong(this.currentSongIndex + 1);
+                }
+                if (this.isPlaying) {
+                    this.audioElement.play();
+                }
+            },
+
+            // 更新播放器UI
+        updateUI: function (status) {
+            const discoverPage = document.getElementById('discoverPage');
+            const discoverContent = discoverPage ? discoverPage.querySelector('.content') : null;
+
+            if (discoverContent) {
+                const currentSong = this.songs[this.currentSongIndex];
+                let statusText = '';
+
+                switch (status) {
+                    case 'error':
+                        statusText = '<p style="color: #ff4757;">音乐播放失败，请检查浏览器权限</p>';
+                        break;
+                    default:
+                        statusText = this.isPlaying ? '<p>正在播放</p>' : '<p>已暂停</p>';
+                }
+
+                discoverContent.innerHTML = `
+                    <h2>音乐播放器</h2>
+                    <div class="player-container">
+                        <div class="song-info">
+                            <h3>${currentSong.title}</h3>
+                            ${statusText}
+                        </div>
+                        <div class="player-controls">
+                            <button class="control-btn" id="prevBtn">⏮</button>
+                            <button class="control-btn play-btn" id="playBtn">${this.isPlaying ? '⏸' : '▶'}</button>
+                            <button class="control-btn" id="nextBtn">⏭</button>
+                        </div>
+                        <div class="volume-control">
+                            <label for="volumeSlider">音量:</label>
+                            <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="${this.audioElement.volume}">
+                            <span id="volumeValue">${Math.round(this.audioElement.volume * 100)}%</span>
+                        </div>
+                    </div>
+                `;
+
+                // 添加控制按钮事件监听
+                document.getElementById('prevBtn').addEventListener('click', () => this.playPrevious());
+                document.getElementById('playBtn').addEventListener('click', () => this.playPause());
+                document.getElementById('nextBtn').addEventListener('click', () => this.playNext());
+
+                // 添加音量控制事件监听
+                const volumeSlider = document.getElementById('volumeSlider');
+                const volumeValue = document.getElementById('volumeValue');
+                if (volumeSlider && volumeValue) {
+                    volumeSlider.addEventListener('input', function () {
+                        MusicPlayer.audioElement.volume = parseFloat(this.value);
+                        volumeValue.textContent = Math.round(MusicPlayer.audioElement.volume * 100) + '%';
+                    });
+                }
+            }
+        }
+        };
+
+        
+
+
+
+        // 暴露音乐播放器方法到全局
+        window.MusicPlayer = MusicPlayer;
+
+        // 初始化悬浮功能按钮
+        function initFloatButtons() {
+            const discoverNavItem = document.querySelector('.discover-nav-item');
+            const floatButtons = document.getElementById('floatButtons');
+
+            if (discoverNavItem && floatButtons) {
+                // 确保悬浮按钮初始状态是隐藏的
+                floatButtons.classList.remove('show');
+
+                // 检查是否已经有触发器，如果没有则添加
+                let floatButtonTrigger = discoverNavItem.querySelector('.float-button-trigger');
+                if (!floatButtonTrigger) {
+                    floatButtonTrigger = document.createElement('div');
+                    floatButtonTrigger.className = 'float-button-trigger';
+                    floatButtonTrigger.style.position = 'absolute';
+                    floatButtonTrigger.style.top = '0';
+                    floatButtonTrigger.style.left = '0';
+                    floatButtonTrigger.style.width = '100%';
+                    floatButtonTrigger.style.height = '100%';
+                    floatButtonTrigger.style.zIndex = '1';
+
+                    // 点击触发器，切换悬浮按钮的显示/隐藏
+                    floatButtonTrigger.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        floatButtons.classList.toggle('show');
+                        console.log('触发器被点击，悬浮按钮状态:', floatButtons.classList.contains('show'));
+                    });
+
+                    // 将触发器添加到发现按钮中
+                    discoverNavItem.style.position = 'relative';
+                    discoverNavItem.appendChild(floatButtonTrigger);
+                }
+
+                // 为音乐按钮添加音乐播放功能
+                const musicButton = floatButtons.querySelector('.float-btn:first-child');
+                if (musicButton) {
+                    musicButton.addEventListener('click', function (e) {
+                        e.stopPropagation();
+
+                        // 切换到发现页面
+                        navItems.forEach(nav => nav.classList.remove('active'));
+                        discoverNavItem.classList.add('active');
+
+                        pages.forEach(page => {
+                            page.style.display = 'none';
+                        });
+                        document.getElementById('discoverPage').style.display = 'block';
+
+                        // 初始化音频
+                        MusicPlayer.init();
+
+                        // 如果是第一次加载，自动播放
+                        if (!MusicPlayer.isPlaying && !MusicPlayer.audioElement.src) {
+                            MusicPlayer.loadSong(MusicPlayer.currentSongIndex);
+                            MusicPlayer.isPlaying = true;
+                            MusicPlayer.audioElement.play().catch(error => {
+                                console.error('音乐播放失败:', error);
+                                MusicPlayer.updateUI('error');
+                            });
+                        } else {
+                            // 否则保持当前播放状态
+                            MusicPlayer.updateUI();
+                        }
+
+                        // 关闭悬浮按钮
+                        floatButtons.classList.remove('show');
+                    });
+                }
+
+                // 为功能3按钮添加默认功能
+                const function2Button = floatButtons.querySelector('.float-btn:nth-child(2)');
+                if (function2Button) {
+                    function2Button.addEventListener('click', function (e) {
+                        e.stopPropagation();
+
+                        // 切换到发现页面
+                        navItems.forEach(nav => nav.classList.remove('active'));
+                        discoverNavItem.classList.add('active');
+
+                        pages.forEach(page => {
+                            page.style.display = 'none';
+                        });
+                        document.getElementById('discoverPage').style.display = 'block';
+
+                        // 显示默认内容
+                        const discoverContent = document.getElementById('discoverPage').querySelector('.content');
+                        if (discoverContent) {
+                            discoverContent.innerHTML = `<h2>发现</h2><p>功能3内容</p>`;
+                        }
+
+                        // 关闭悬浮按钮
+                        floatButtons.classList.remove('show');
+                    });
+                }
+
+                // 点击页面其他区域，关闭悬浮按钮
+                document.addEventListener('click', function (e) {
+                    if (discoverNavItem && floatButtons && !discoverNavItem.contains(e.target) && !floatButtons.contains(e.target)) {
+                        floatButtons.classList.remove('show');
+                    }
+                });
+
+                // 点击悬浮按钮时阻止事件冒泡
+                if (floatButtons) {
+                    floatButtons.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                    });
+                }
+            }
+        }
+
+
+
+        // 初始化导航事件
+        function initNavEvents() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const pages = document.querySelectorAll('.page');
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function () {
+                    const targetPage = this.getAttribute('data-page');
+
+                    // 移除所有导航项的active状态
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    // 添加当前导航项的active状态
+                    this.classList.add('active');
+
+                    // 隐藏所有页面
+                    pages.forEach(page => {
+                        page.style.display = 'none';
+                    });
+                    // 显示目标页面
+                    const page = document.getElementById(targetPage);
+                    if (page) {
+                        page.style.display = 'block';
+                    }
+
+                    // 初始化对应页面的功能
+                    if (targetPage === 'profilePage') {
+                        initProfilePageSliders();
+                    } else if (targetPage === 'discoverPage') {
+                        setTimeout(initFloatButtons, 100);
+                    }
+                });
+            });
+        }
+
+        // 图片比较组件逻辑
+        function initImageCompare() {
+            const container = document.querySelector('.seo-sli-two-container');
+            const slider = document.querySelector('.seo-sli-two-slider');
+            const sliderDiv = document.querySelector('.seo-sli-two-slider-div');
+            const image1 = document.querySelector('.seo-sli-two-image1');
+
+            if (!container || !slider || !sliderDiv || !image1) return;
+
+            let isDragging = false;
+
+            // 鼠标按下事件
+            sliderDiv.addEventListener('mousedown', startDrag);
+            sliderDiv.addEventListener('touchstart', startDrag, { passive: false });
+
+            function startDrag(e) {
+                isDragging = true;
+                e.preventDefault();
+                document.addEventListener('mousemove', drag);
+                document.addEventListener('touchmove', drag, { passive: false });
+                document.addEventListener('mouseup', stopDrag);
+                document.addEventListener('touchend', stopDrag);
+            }
+
+            function drag(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+
+                const rect = container.getBoundingClientRect();
+                const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+                const offsetX = clientX - rect.left;
+                const percentage = Math.max(0, Math.min(100, (offsetX / rect.width) * 100));
+
+                // 更新滑块位置
+                slider.style.left = `${percentage}%`;
+                // 更新图片裁剪
+                image1.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+            }
+
+            function stopDrag() {
+                isDragging = false;
+                document.removeEventListener('mousemove', drag);
+                document.removeEventListener('touchmove', drag);
+                document.removeEventListener('mouseup', stopDrag);
+                document.removeEventListener('touchend', stopDrag);
+            }
+
+            // 自动移动功能
+            function autoMoveSlider() {
+                let percentage = 0;
+                let direction = 1; // 1: 向右移动, -1: 向左移动
+                const speed = 1.67; // 移动速度，约2秒完成一个来回
+
+                setInterval(() => {
+                    percentage += speed * direction;
+
+                    // 到达边界时改变方向
+                    if (percentage >= 100) {
+                        percentage = 100;
+                        direction = -1;
+                    } else if (percentage <= 0) {
+                        percentage = 0;
+                        direction = 1;
+                    }
+
+                    // 更新滑块位置
+                    slider.style.left = `${percentage}%`;
+                    // 更新图片裁剪
+                    image1.style.clipPath = `inset(0 ${100 - percentage}% 0 0)`;
+                }, 30);
+            }
+
+            // 页面加载后自动移动分割线
+            setTimeout(autoMoveSlider, 1000);
+        }
+
+        // 初始化
+        window.onload = function () {
+            initSettingsEvents();
+            initFloatButtons();
+            initNavEvents();
+            initImageCompare();
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            // 自动初始化音频并开始播放
+            MusicPlayer.init();
+            MusicPlayer.loadSong(Math.floor(Math.random() * MusicPlayer.songs.length)); // 随机选择一首歌开始
+            MusicPlayer.isPlaying = true;
+            MusicPlayer.audioElement.play().catch(error => {
+                console.error('音乐自动播放失败:', error);
+                MusicPlayer.isPlaying = false;
+            });
+        };
+    </script>
+</body>
+
+</html>

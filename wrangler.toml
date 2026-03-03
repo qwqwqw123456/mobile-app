@@ -1,0 +1,9 @@
+name = "mobile-app"
+main = "worker.js"
+compatibility_date = "2026-02-17"
+
+[site]
+bucket = "."
+
+[pages]
+pages_build_output_dir = "./dist"
